@@ -45,7 +45,7 @@ Siehe Kopfkommentar in `main.go`. `os.Exit` steht nur in `main()`, Fehler beim S
 |---|---|---|
 | Exit-Codes 1 Fehler, 2 falscher Aufruf, 3 Abbruch (F6, F12) | 1 kein Ordner, 2 Start gescheitert, 0 auch bei Strg+C | so seit 1.0 (U2); Strg+C und "Quit" sind das normale Ende |
 | Daten unter `%LOCALAPPDATA%` (K8, L4) | `bin\` und `.DupFinder.data\` neben der exe, `DUPFINDER_HOME` verschiebt beides | so seit 1.0 (U2), DupFinder ist portabel |
-| Einstellungen als INI (K1, K2) | nur drei Umgebungsvariablen `DUPFINDER_*` (README) | Feineinstellungen für große Sammlungen, keine Datei nötig |
+| Einstellungen als INI (K1, K2) | nur drei Umgebungsvariablen `DUPFINDER_*` (MANUAL.md) | Feineinstellungen für große Sammlungen, keine Datei nötig |
 | Format-Version in Zustandsdateien (K10) | keine | ältere Versionen sollen die Dateien weiter lesen; kaputte oder fremde Dateien werden nie überschrieben, sondern beiseitegelegt |
 | Release-Ziele Windows und Linux (B4) | nur `DupFinder.exe` (x64) | Papierkorb und Explorer gibt es nur unter Windows |
 

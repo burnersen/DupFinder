@@ -78,7 +78,7 @@ registry. To uninstall, delete the folder.
 
 - **Signature:** right-click `DupFinder.exe` > *Properties* > *Digital
   Signatures*. A signed release shows *SignPath Foundation*.
-- **Build it yourself:** see [Building from source](README.md#-building-from-source).
+- **Build it yourself:** see [Building from source](MANUAL.md#-building-from-source).
 
 ## Reporting a problem
 
