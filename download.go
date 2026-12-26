@@ -13,7 +13,8 @@ package main
 // release it was copied from (an exact FFmpeg release, never a daily build). Which source answers does not matter: only a file with
 // exactly this size and checksum is unpacked, anything else is thrown away.
 //
-// A newer FFmpeg: change runtime.json, run "Mirror FFmpeg" (it checks the
+// A newer FFmpeg: change runtime.json (and add the two programs of the build
+// it replaces to "replaces", so existing users get the new one), run "Mirror FFmpeg" (it checks the
 // build with DupFinder's own tests before publishing it), then release.
 
 import (
@@ -50,6 +51,17 @@ type runtimeEntry struct {
 	Build   string   `json:"build"`
 	Source  string   `json:"source"`
 	URLs    []string `json:"urls"`
+	// Replaces lists the programs earlier versions of DupFinder downloaded.
+	// They are swapped for this build; any other copy is the user's own.
+	Replaces []oldProgram `json:"replaces"`
+}
+
+// oldProgram is one ffmpeg.exe or ffprobe.exe of an earlier pinned build.
+type oldProgram struct {
+	File   string `json:"file"`
+	From   string `json:"from"`
+	Size   int64  `json:"size"`
+	SHA256 string `json:"sha256"`
 }
 
 type runtimeFiles struct {
@@ -78,12 +90,17 @@ func loadRuntime() (runtimeFiles, error) {
 			return rt, fmt.Errorf("runtime.json: url %s must be https and end with %s", u, f.File)
 		}
 	}
+	for _, o := range f.Replaces {
+		if (o.File != "ffmpeg.exe" && o.File != "ffprobe.exe") || o.Size <= 0 || !sha256Hex.MatchString(o.SHA256) {
+			return rt, fmt.Errorf("runtime.json: replaces needs file, size and sha256 (%s, %s)", o.File, o.From)
+		}
+	}
 	return rt, nil
 }
 
 // pinnedFile is one download that is accepted only if size and SHA-256 match.
 type pinnedFile struct {
-	Name   string // shown to the user, e.g. "FFmpeg 9.0.2"
+	Name   string // shown to the user, e.g. "FFmpeg 9.1"
 	URL    string
 	Size   int64
 	SHA256 string // lower case hex
@@ -245,7 +262,7 @@ func hostOf(url string) string {
 }
 
 // extractFFmpegBinaries unpacks exactly ffmpeg.exe and ffprobe.exe. The
-// archive has one root folder, e.g. "ffmpeg-9.0.2-full_build/bin/ffmpeg.exe";
+// archive has one root folder, e.g. "ffmpeg-9.1-full_build/bin/ffmpeg.exe";
 // the match is on the path after that folder.
 func extractFFmpegBinaries(zipPath, targetDir string) error {
 	zr, err := zip.OpenReader(zipPath)

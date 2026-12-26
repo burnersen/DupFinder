@@ -33,7 +33,7 @@ Live-Test mit echtem FFmpeg: `DUPFINDER_TEST_FFMPEG=<Ordner mit ffmpeg.exe und f
 
 Release: `.github/release-notes/1.2.3.md` schreiben, dann Tag `v1.2.3` pushen (`07-build-und-release.md`). Die Version steht nur im Tag, im Code steht `dev`.
 
-Neues FFmpeg: `runtime.json` ändern (Datei, Größe, SHA-256, URLs, Quellen), dann den Workflow "Mirror FFmpeg" von Hand starten. Er prüft Größe und Prüfsumme, lässt die Live-Tests laufen und legt die Datei in den Release `runtime-v1` (Vorabversion, nie "latest").
+Neues FFmpeg: `runtime.json` ändern (Datei, Größe, SHA-256, URLs, Quellen) und die beiden Programme des bisherigen Builds unter `replaces` eintragen (Größe, SHA-256 der entpackten exe, sonst behalten bestehende Nutzer das alte FFmpeg), dann den Workflow "Mirror FFmpeg" von Hand starten. Er prüft Größe und Prüfsumme, lässt die Live-Tests laufen und legt die Datei in den Release `runtime-v1` (Vorabversion, nie "latest").
 
 ## Aufbau
 

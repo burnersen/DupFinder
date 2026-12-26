@@ -18,8 +18,8 @@ Nothing that was built elsewhere is signed with this certificate. Every
 signing request is approved by hand, release by release.
 
 FFmpeg is not part of DupFinder and is never signed by this project: on
-first run DupFinder downloads one fixed build of the
-[BtbN FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) project into a
+first run DupFinder downloads one fixed build of
+[gyan.dev](https://github.com/GyanD/codexffmpeg) into a
 `bin` folder next to the exe, or uses the `ffmpeg.exe` / `ffprobe.exe` you
 put there. Which build, with size and SHA-256, is written in
 [`runtime.json`](runtime.json); DupFinder unpacks nothing that does not
@@ -48,10 +48,11 @@ operating it.
 What DupFinder does on the network, and only for that:
 
 - **FFmpeg download:** only if there is no FFmpeg in the `bin` folder next
-  to the exe, DupFinder downloads the build pinned in
+  to the exe, or one that an earlier DupFinder downloaded and that a newer
+  build replaces, DupFinder downloads the build pinned in
   [`runtime.json`](runtime.json) from GitHub: from DupFinder's own release
   `runtime-v1`, or, if that is not reachable, from the
-  [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) release it was
+  [GyanD/codexffmpeg](https://github.com/GyanD/codexffmpeg) release it was
   copied from. Nothing else is sent.
 - **The web interface** is served on this computer only (`127.0.0.1`) and
   answers only the browser tab DupFinder opened: other computers in your

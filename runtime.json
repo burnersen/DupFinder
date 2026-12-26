@@ -1,16 +1,24 @@
 {
   "format": 1,
   "ffmpeg": {
-    "name": "FFmpeg 9.0.2",
-    "file": "ffmpeg-9.0.2-full_build.zip",
-    "size": 257736868,
-    "sha256": "759d0a9831c436a0eb331ad36f236c06cb04aaa0005da46571f0e9d3d9206f6b",
+    "name": "FFmpeg 9.1",
+    "file": "ffmpeg-9.1-full_build.zip",
+    "size": 264268459,
+    "sha256": "f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48",
     "license": "GPL-3.0-or-later",
-    "build": "https://github.com/GyanD/codexffmpeg/releases/tag/9.0.2",
-    "source": "https://github.com/FFmpeg/FFmpeg/tree/n9.0.2",
+    "build": "https://github.com/GyanD/codexffmpeg/releases/tag/9.1",
+    "source": "https://github.com/FFmpeg/FFmpeg/tree/n9.1",
     "urls": [
-      "https://github.com/burnersen/DupFinder/releases/download/runtime-v1/ffmpeg-9.0.2-full_build.zip",
-      "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-full_build.zip"
+      "https://github.com/burnersen/DupFinder/releases/download/runtime-v1/ffmpeg-9.1-full_build.zip",
+      "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip"
+    ],
+    "replaces": [
+      { "file": "ffmpeg.exe", "from": "FFmpeg 9.0.2 (DupFinder 1.2.2 to 1.2.4)", "size": 227823104, "sha256": "589e50b766d251afdf181dd664d40bd94407e200b019989fd7468c7d118a28d0" },
+      { "file": "ffprobe.exe", "from": "FFmpeg 9.0.2 (DupFinder 1.2.2 to 1.2.4)", "size": 227621376, "sha256": "02264dfa4f56baaa31e443ece8aa16d397f6b008200e7fd184d22b9009e75fd3" },
+      { "file": "ffmpeg.exe", "from": "FFmpeg n9.0.2-39-g7adfbe40dc (DupFinder 1.2.1)", "size": 165984256, "sha256": "c930b63cb1ee8b7e2eaf9c15161160edd5c9acad34f0303b5855c8eb142a7e8d" },
+      { "file": "ffprobe.exe", "from": "FFmpeg n9.0.2-39-g7adfbe40dc (DupFinder 1.2.1)", "size": 165783040, "sha256": "075848c1bbb8b4e2e0b0ecba06e8ad06c889a8902ed219d6a9f5758c417ca108" },
+      { "file": "ffmpeg.exe", "from": "FFmpeg n9.0.2-47-gb204e94e90 (DupFinder 1.2.0)", "size": 166083584, "sha256": "a7653b63d3c7a998bd86f2b12c0ac303358e06e87a6a92a72b89e12f54618e2d" },
+      { "file": "ffprobe.exe", "from": "FFmpeg n9.0.2-47-gb204e94e90 (DupFinder 1.2.0)", "size": 165882880, "sha256": "fc8d4714a1ac55609811610f50823f77ad00c4215b0913d37fd4760c0e8a0c99" }
     ]
   }
 }

@@ -5,7 +5,7 @@
 # Copies the FFmpeg build pinned in runtime.json into DupFinder's own
 # release "runtime-v1", so the download keeps working even if the original
 # source goes away (dev-starterkit 08-security.md S4). The build is an exact
-# FFmpeg release (dev-starterkit standard since 3.2: 9.0.2, the full build of
+# FFmpeg release (dev-starterkit standard since 3.2; now 9.1, the full build of
 # gyan.dev), never a daily or "latest" build.
 #
 # Every run fetches the build from its original source (the first URL in
