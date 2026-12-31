@@ -2,6 +2,8 @@
 
 # 🎞️ DupFinder
 
+**English** · [Deutsch](README.de.md)
+
 ### Find duplicate videos by what they look like, not just by name or size.
 
 **A content-aware duplicate video finder with a local web UI, for Windows. One EXE, nothing to install.**
